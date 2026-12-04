@@ -1,0 +1,75 @@
+{
+  "experiment": "wp_synthetic_smoke",
+  "tables_dir": "out/wp/synth_tables",
+  "replay_dirs": [],
+  "out_dir": "out/wp",
+  "snapshot": {
+    "dt_s": 60.0,
+    "t_min_s": 60.0
+  },
+  "split": {
+    "k_max": 5,
+    "seed": 20261204
+  },
+  "match_equal_weights": true,
+  "min_count": 2,
+  "models": {
+    "constant": {},
+    "logistic": {
+      "l2": 10.0
+    },
+    "gbt": {
+      "n_estimators": 100,
+      "learning_rate": 0.05,
+      "max_depth": 2,
+      "min_leaf_weight": 20.0,
+      "n_bins": 16,
+      "l2": 1.0
+    }
+  },
+  "feature_sets": {
+    "main": {
+      "role": "main",
+      "mode": "restricted",
+      "groups": [
+        "time",
+        "context",
+        "own_force",
+        "own_activity"
+      ],
+      "save_final": true
+    },
+    "abl_time_context": {
+      "mode": "restricted",
+      "groups": [
+        "time",
+        "context"
+      ]
+    },
+    "abl_plus_own_rating": {
+      "mode": "restricted",
+      "groups": [
+        "time",
+        "context",
+        "own_force",
+        "own_activity",
+        "own_rating"
+      ]
+    },
+    "abl_plus_kills_EXPERIMENTAL": {
+      "mode": "restricted_experimental",
+      "groups": [
+        "time",
+        "context",
+        "own_force",
+        "own_activity",
+        "kills_assumed"
+      ]
+    }
+  },
+  "bootstrap": {
+    "n": 200,
+    "seed": 7
+  },
+  "_note": "SYNTHETIC data from ba_wp.synth - pipeline smoke test only, not a result"
+}

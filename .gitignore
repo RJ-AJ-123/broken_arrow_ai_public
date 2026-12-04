@@ -1,0 +1,84 @@
+
+# Build and output
+out/
+outputs/
+build/
+dist/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.mitmproxy/
+*credentials*.json
+*token*.json
+
+# Network captures
+replay_sources/capture/
+*.etl
+*.pcap
+*.pcapng
+*.har
+*.log
+mitm_log.jsonl
+
+# Replay files and download state
+*.replay
+*.replay.zip
+/data/replays/
+ba_replays/
+
+# Generated map data
+maps/*.npz
+
+# Generated datasets
+*.npy
+*.npz
+*.parquet
+*.h5
+*.hdf5
+
+# AI models and training outputs
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+checkpoints/
+runs/
+wandb/
+lightning_logs/
+tensorboard/
+
+# Temporary files
+*.tmp
+*.bak
+.cache/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Private project data
+/replay_sources/
+/data/
