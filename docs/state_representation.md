@@ -1,5 +1,7 @@
 # 第 4 步：状态表示与地图栅格化（ba_state）
 
+> 公开版本说明：本文中的地图数量、数据规模、指标和运行状态是历史本地实验记录。原始回放、游戏资源、提取后的地图、训练数据及 `out/` 生成产物不随仓库分发，需自行准备或生成；相对路径均以项目根目录为基准。`path/to/broken_arrow` 为游戏安装目录占位符，运行前请替换。
+
 胜率预测和移动模仿学习共用这一套状态表示。代码在 `ba_state/`，只读 `ba_replay` 的输出表，不改它。
 
 标记：**[已验证]** 用数据核对过；**[推断]** 合理但没有直接证据；**[假设]** 人为设定的参数，可调。
@@ -7,11 +9,11 @@
 ## 1. 用法
 
 ```
-# 0) 一次性：从游戏文件提取地图（需要 pip install UnityPy；maps\ 下已经提取好 20 张图，可跳过）
-python -m ba_state.mapbake "D:\SteamLibrary\steamapps\common\broken_arrow" -o maps
+# 0) 一次性：从游戏文件提取地图（需要 pip install UnityPy；公开仓库不含已提取地图，首次运行需自行提取）
+python -m ba_state.mapbake "path/to/broken_arrow" -o maps
 
 # 1) 生成快照（输入 out\all，输出 out\state）
-python -m ba_state.featurize out/all -o out/state --game-dir "D:\SteamLibrary\steamapps\common\broken_arrow"
+python -m ba_state.featurize out/all -o out/state --game-dir "path/to/broken_arrow"
 #    可选：--dt 5（快照间隔秒） --cell 75（栅格米数） --vision-radius 2000 --fights 10008000,10008026 --skip-existing
 
 # 2) 训练时按需栅格化

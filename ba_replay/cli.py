@@ -1,7 +1,7 @@
 """Export Broken Arrow replays to tables.
 
     python -m ba_replay.cli                      # default game download folder -> ./out
-    python -m ba_replay.cli D:\\replays -o out --format parquet
+    python -m ba_replay.cli path/to/replays -o out --format parquet
     python -m ba_replay.cli x.replay.zip --no-anonymize
     python -m ba_replay.cli --stream             # also decode unit positions / move paths
 

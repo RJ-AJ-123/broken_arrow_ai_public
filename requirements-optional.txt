@@ -1,0 +1,4 @@
+# Optional Parquet export and game map extraction
+-r requirements.txt
+pyarrow>=10
+UnityPy>=1.10

@@ -1,0 +1,222 @@
+{
+ "Airbase": {
+  "bundle": "mapsettings_assets_mapsettingsairbase_f28604c0f1829a35d50f99e2b6dcdef2.bundle",
+  "map_size": [
+   9000.0,
+   9000.0
+  ],
+  "pixels": [
+   3000,
+   3000
+  ]
+ },
+ "Airport": {
+  "bundle": "mapsettings_assets_mapsettingsairport_6dd7e6200063728ab72e8bc3d157d91d.bundle",
+  "map_size": [
+   9000.0,
+   9000.0
+  ],
+  "pixels": [
+   3000,
+   3000
+  ]
+ },
+ "Baltiisk": {
+  "bundle": "mapsettings_assets_mapsettingsbaltiisk_251b013bb99265b928b07412a54ab38c.bundle",
+  "map_size": [
+   9000.0,
+   9000.0
+  ],
+  "pixels": [
+   3000,
+   3000
+  ]
+ },
+ "Central Village": {
+  "bundle": "mapsettings_assets_mapsettingscentralvillage_8f347d892526ad42e553430aa82e7c00.bundle",
+  "map_size": [
+   9000.0,
+   9000.0
+  ],
+  "pixels": [
+   3000,
+   3000
+  ]
+ },
+ "Chernyakhovsk": {
+  "bundle": "mapsettings_assets_mapsettingschernyakhovsk_0278ec61b0337ab0747249d475ef5771.bundle",
+  "map_size": [
+   9000.0,
+   6000.0
+  ],
+  "pixels": [
+   2000,
+   3000
+  ]
+ },
+ "Coast": {
+  "bundle": "mapsettings_assets_mapsettingscoast_0e5520fa6217269eaea68cad49d139a8.bundle",
+  "map_size": [
+   9000.0,
+   6000.0
+  ],
+  "pixels": [
+   2000,
+   3000
+  ]
+ },
+ "Dam": {
+  "bundle": "mapsettings_assets_mapsettingsdam_416aa10d3fac89e5d83242c9a498dece.bundle",
+  "map_size": [
+   9000.0,
+   6000.0
+  ],
+  "pixels": [
+   2000,
+   3000
+  ]
+ },
+ "Frontiers": {
+  "bundle": "mapsettings_assets_mapsettingsfrontiers_7897a963110c4879398293b895d78118.bundle",
+  "map_size": [
+   9000.0,
+   9000.0
+  ],
+  "pixels": [
+   3000,
+   3000
+  ]
+ },
+ "Ignalina Powerplant": {
+  "bundle": "mapsettings_assets_mapsettingsignalinapowerplant_707d13b4bf543bd632eaf6c4b985235d.bundle",
+  "map_size": [
+   9000.0,
+   6000.0
+  ],
+  "pixels": [
+   2000,
+   3000
+  ]
+ },
+ "Jelgava": {
+  "bundle": "mapsettings_assets_mapsettingsjelgava_27290c3e5812da7756c66a292ae9bb98.bundle",
+  "map_size": [
+   9000.0,
+   9000.0
+  ],
+  "pixels": [
+   3000,
+   3000
+  ]
+ },
+ "Kaliningrad": {
+  "bundle": "mapsettings_assets_mapsettingskaliningrad_adf8bec7d3afe9f45637f5c45a16c5e5.bundle",
+  "map_size": [
+   9000.0,
+   6000.0
+  ],
+  "pixels": [
+   2000,
+   3000
+  ]
+ },
+ "Klaipeda": {
+  "bundle": "mapsettings_assets_mapsettingsklaipeda_e0bf728df83c720500c1fdfab6514173.bundle",
+  "map_size": [
+   12000.0,
+   6000.0
+  ],
+  "pixels": [
+   2000,
+   4000
+  ]
+ },
+ "Kombinat": {
+  "bundle": "mapsettings_assets_mapsettingskombinat_02bf32ddf2d015c3db462314733599a1.bundle",
+  "map_size": [
+   12000.0,
+   6000.0
+  ],
+  "pixels": [
+   2000,
+   4000
+  ]
+ },
+ "Narva": {
+  "bundle": "mapsettings_assets_mapsettingsnarva_0fc3128f33ec15e8062339b1909fda28.bundle",
+  "map_size": [
+   9000.0,
+   9000.0
+  ],
+  "pixels": [
+   3000,
+   3000
+  ]
+ },
+ "Oil refinery": {
+  "bundle": "mapsettings_assets_mapsettingsoilrefinery_fd670a600c94a7385cdc20621fbac38e.bundle",
+  "map_size": [
+   9000.0,
+   9000.0
+  ],
+  "pixels": [
+   3000,
+   3000
+  ]
+ },
+ "Parnu": {
+  "bundle": "mapsettings_assets_mapsettingsparnu_08c38ce349c4ace6469a709de5c9a962.bundle",
+  "map_size": [
+   12000.0,
+   6000.0
+  ],
+  "pixels": [
+   2000,
+   4000
+  ]
+ },
+ "River": {
+  "bundle": "mapsettings_assets_mapsettingsriver_032be2eaebca329a8326eb21a64b5c75.bundle",
+  "map_size": [
+   9000.0,
+   9000.0
+  ],
+  "pixels": [
+   3000,
+   3000
+  ]
+ },
+ "Ruda": {
+  "bundle": "mapsettings_assets_mapsettingsruda_7a54084f76925a97e1cbf52d1d0036ee.bundle",
+  "map_size": [
+   9000.0,
+   9000.0
+  ],
+  "pixels": [
+   3000,
+   3000
+  ]
+ },
+ "Suwalki": {
+  "bundle": "mapsettings_assets_mapsettingssuwalki_99e3c1898de81f35c76c2b9593e52a72.bundle",
+  "map_size": [
+   9000.0,
+   9000.0
+  ],
+  "pixels": [
+   3000,
+   3000
+  ]
+ },
+ "Tallinn Harbour": {
+  "bundle": "mapsettings_assets_mapsettingstallinnharbour_6510a3885c3ac5fd956760fbea730781.bundle",
+  "map_size": [
+   9000.0,
+   9000.0
+  ],
+  "pixels": [
+   3000,
+   3000
+  ]
+ }
+}

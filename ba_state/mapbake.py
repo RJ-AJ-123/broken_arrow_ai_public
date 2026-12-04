@@ -66,7 +66,7 @@ def extract_bundle(path: Path):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Extract map bake textures to maps/<name>.npz")
-    ap.add_argument("game_dir", help=r"e.g. D:\SteamLibrary\steamapps\common\broken_arrow")
+    ap.add_argument("game_dir", help="game install folder, e.g. path/to/broken_arrow")
     ap.add_argument("-o", "--out", default="maps")
     a = ap.parse_args(argv)
     out = Path(a.out)

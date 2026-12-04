@@ -1,17 +1,62 @@
-# broken_arrow_ai
+# Broken Arrow AI
 
-Broken Arrow 对弈 AI 的数据管线。当前只有第 1 步：把回放里的 JSON 部分导出成表格。
+面向 Broken Arrow 的回放驱动 AI 研究项目，包含回放解析、状态表示与地图栅格化、数据审计和离线胜率预测基线。当前成果用于离线研究，尚未实现完整对弈 AI。
 
-## 用法（Windows，Python 3.10+，只需标准库）
+## 公开仓库包含什么
+
+仓库提供研究代码、配置、测试和文档。**原始回放、游戏资源、提取后的地图（`maps/*.npz`）、训练数据及生成产物（`data/`、`out/` 下的导出表、状态快照、审计报告和模型）不随仓库分发。** 文档中的局数、地图数量、指标和文件大小是历史本地实验记录，不代表克隆后已有这些文件，也不保证在不同游戏版本或数据集上复现相同结果。
+
+请自行准备可使用的回放和本地游戏安装文件。`maps/index.json` 即使存在，也只是索引，不能替代地图数据；首次运行地图相关流程需要自行提取。所有命令从项目根目录执行，`path/to/replays` 和 `path/to/broken_arrow` 是占位路径，请替换为自己的路径；路径含空格时保留引号。
+
+## 环境与依赖
+
+需要 Python 3.10+。回放导出 CSV 只使用标准库；Parquet 导出需要 pandas 和 pyarrow；状态表示、胜率基线需要 numpy 和 pandas；地图烘焙纹理提取另需 UnityPy。按需安装：
+
+```powershell
+python -m pip install -r requirements.txt
+python -m pip install pyarrow   # 可选：Parquet 导出
+python -m pip install UnityPy   # 可选：地图提取
+```
+
+建议先用 `python -m venv .venv` 创建虚拟环境。PowerShell 激活命令为 `.\.venv\Scripts\Activate.ps1`，Linux/macOS 为 `source .venv/bin/activate`。全部可选依赖也可通过 `python -m pip install -r requirements-optional.txt` 安装。所有命令从仓库根目录运行；非 Windows 系统请显式指定回放路径。
+
+## 快速验证（无需真实数据）
+
+```powershell
+python -m unittest discover -s tests -p "test*.py" -v
+python -m ba_wp.synth -o out/wp/synth_tables
+python -m ba_wp.train --config configs/wp/synthetic.json
+```
+
+该流程仅使用 CPU 和合成数据，输出到 `out/wp/wp_synthetic_smoke/`，可独立于游戏和私有仓库运行。合成指标仅用于检查管线。真实训练使用 `python -m ba_wp.train --config configs/wp/main.json`，需要先生成 `out/all`。
+
+## 项目目录
+
+```text
+ba_replay/                 回放解析与表格导出
+ba_state/                  地图提取、导航网格与状态特征
+ba_wp/                     审计、合成数据、离线训练与评估
+configs/wp/                真实数据与合成数据配置
+tests/                     合成样本单元测试与端到端测试
+docs/                      技术文档及历史研究结果
+maps/index.json            历史地图元数据索引，不含地图数组
+requirements.txt           核心依赖
+requirements-optional.txt  Parquet 和地图提取依赖
+LICENSE                    Apache License 2.0 全文
+data/                      用户自行准备的数据（Git 忽略）
+out/                       本地生成产物（Git 忽略）
+```
+
+## 回放导出（Windows 示例）
 
 ```
-cd D:\workspace\broken_arrow_ai
+cd broken_arrow_ai_public
 python -m ba_replay.cli                 # 读取游戏下载目录里的全部回放，输出到 .\out
-python -m ba_replay.cli D:\replays -o out --format parquet   # Parquet 需要 pandas + pyarrow
+python -m ba_replay.cli "path/to/replays" -o out --format parquet   # Parquet 需要 pandas + pyarrow
 python -m ba_replay.cli --no-anonymize  # 保留真实玩家 id 和昵称（默认会换成加盐哈希）
 ```
 
-游戏下载目录：`%USERPROFILE%\AppData\LocalLow\SteelBalalaikaStudio\BrokenArrow\Downloads\Replays\`
+未传入回放路径时，默认读取当前用户的游戏下载目录（需已有回放）：`%USERPROFILE%\AppData\LocalLow\SteelBalalaikaStudio\BrokenArrow\Downloads\Replays\`
 
 ## 输出表
 
@@ -30,7 +75,7 @@ python -m ba_replay.cli --no-anonymize  # 保留真实玩家 id 和昵称（默�
 - `Country` 1=Russia、2=USA，依据 players.json 对照推断。
 - `source=transferred` 是从队友那里转来的单位，和原主人的 `own` 记录是同一个 net_id 的重复。
 - 单位类型 id、专精 id、改装 id 还没有对应的名称表。
-- `stream/session.bin`（逐帧状态流）和 `checkpoints/*.bin`（每 60 秒的世界快照）还没解析，这是下一步。
+- `stream/session.bin` 的已解码内容见下文各阶段记录；`checkpoints/*.bin`（每 60 秒的世界快照）尚未解析。
 
 ## 第 2 步：解码 session.bin（`--stream`）
 
@@ -43,14 +88,14 @@ python -m ba_replay.cli --stream
 | 表 | 内容 | 可信度 |
 | --- | --- | --- |
 | positions | 单位位置 x, y(高度), z，单位移动时才有更新，静止时需前向填充 | 高 |
-| paths | 移动路径（航点列表）。同一时刻多个单位共享同一路径 = 一次编队移动命令，可作为模仿学习的动作标签 | 高 |
+| paths | 移动路径（航点列表）。同一时刻多个单位共享同一路径 = 一次编队移动命令，可用于研究移动行为；不能直接视为已验证的玩家命令标签 | 高 |
 | headings | 朝向角（度） | 中 |
 | targets | 一个目标/目的地点，含义待确认 | 中 |
 | removals | 单位被移除（阵亡），与 DeathTime 误差 < 1 s | 高 |
 
 格式说明和组件编号见 `ba_replay/stream.py` 顶部注释。全部只靠分析回放数据得出，没有反编译游戏程序。
 
-已知限制：
+以下为第 2 步时的记录，后续修正及新增字段见第 3、4 步：
 - 流时间比开战早约 60 s（部署阶段），每个回放用阵亡时间自动校准。
 - 约 3% 的 0xD1 消息字节属于尚未理解的组件，解析器会跳过并重新同步，可能有零星错误点（速度 p99 很高，部分是飞机，部分可能是错点）。
 - 血量、弹药、视野、攻击命令所在的组件（33/34/36/37/39/40/100…）还没解出。
@@ -88,6 +133,32 @@ python -m ba_replay.cli --stream
 
 - 视野：仍然没有。回放是观战者（全知）视角录的，服务器不需要也没有记录每一方能看到什么。需要的话可以用位置 + 地形视线 + 光学参数近似。
 
-## 批量结果
+## 地图提取与状态表示
 
-`out/all/` 是 30 局（去重后）合并的结果，共 248 MB CSV。主要规模：343 万个位置点、28.7 万发开火、14.1 万次攻击目标设定、1.2 万条部署命令、39.4 万条移动路径。
+首次使用地图相关流程时，从自己的游戏安装目录提取地图，然后从回放导出表生成状态快照：
+
+```powershell
+python -m ba_replay.cli "path/to/replays" -o out/all --stream
+python -m ba_state.mapbake "path/to/broken_arrow" -o maps
+python -m ba_state.featurize out/all -o out/state --game-dir "path/to/broken_arrow"
+```
+
+地图提取会生成 `maps/*.npz` 和 `maps/index.json`；可提取内容取决于本地游戏版本与已安装资源，不保证固定数量。生成文件仅保存在本地，不随公开仓库提供。
+
+详细特征、地图来源及近似视野模型见 [状态表示文档](docs/state_representation.md)。数据审计、测试和离线胜率基线运行方法见 [阶段 0/1 文档](docs/wp_phase01.md)。移动路径是寻路/执行状态，不能直接视为玩家命令；阶段 0/1 文档记录了后续审计证据。
+
+## 批量结果（历史本地实验）
+
+历史本地实验中，`out/all/` 是 30 局（去重后）合并的结果，共 248 MB CSV。主要规模：343 万个位置点、28.7 万发开火、14.1 万次攻击目标设定、1.2 万条部署命令、39.4 万条移动路径。
+
+这些导出文件未包含在公开仓库中，需要用自己的回放重新生成。
+
+## 数据隐私与接口范围
+
+公开源码仅处理用户提供的本地回放和游戏资源，不包含回放下载器、私有采集接口或内部服务依赖。原始回放、训练数据、地图数组和模型产物不随仓库分发。发布数据前请检查实际待提交文件。
+
+默认哈希替换适用于 JSON 导出的玩家 ID 和昵称，**不代表全部数据已匿名化**：`--stream` 的 `economy`、`deploys` 表仍保留原始玩家 ID，比赛 ID、时间等元数据也可能用于关联。默认 `--salt` 是公开固定值；对外共享前需要审查和清理标识符，使用自己的盐值。`--no-anonymize` 会保留真实玩家身份。
+
+## 许可证
+
+项目代码采用 Apache License 2.0，详见 [LICENSE](LICENSE)。该许可证不授予游戏资源或第三方回放数据的使用或再分发权利。

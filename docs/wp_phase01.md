@@ -1,11 +1,13 @@
 # 阶段 0/1：数据审计与离线胜率基线（ba_wp）
 
+> 公开版本说明：本文中的地图数量、数据规模、指标和运行状态是历史本地实验记录。原始回放、游戏资源、提取后的地图、训练数据及 `out/` 生成产物不随仓库分发，需自行准备或生成；相对路径均以项目根目录为基准。`path/to/broken_arrow` 为游戏安装目录占位符，运行前请替换。
+
 日期：2026-12-04　代码：`ba_wp/`（新模块，未改动 `ba_replay/`、`ba_state/`）
 状态标记：**已实现** = 代码存在；**已运行** = 在真实数据上跑过；**已验证** = 测试通过或结果与独立来源核对一致；**未运行/阻塞** = 没有做。
 
 ---
 
-## 1. 仓库现状（检查结果）
+## 1. 历史开发环境（当时的检查结果）
 
 | 项 | 实际情况 |
 | --- | --- |
@@ -170,7 +172,7 @@ stream 移除时间与 replay_model 阵亡时间：每局中位绝对误差约 0
 
 ---
 
-## 5. 产物位置（用户机器 `D:\workspace\broken_arrow_ai`）
+## 5. 产物位置（相对于项目根目录）
 
 | 产物 | 路径 |
 | --- | --- |
@@ -185,14 +187,16 @@ stream 移除时间与 replay_model 阵亡时间：每局中位绝对误差约 0
 
 ## 6. 运行说明
 
+先自行准备回放并生成 `out/all`（见 README）。下列审计命令沿用历史实验的三个导出目录；若仅有 `out/all`，请将 `--exports out/all out/elo1900 out` 改为 `--exports out/all`。`data/replays` 为自行准备的本地回放目录，真实数据训练依赖本地导出表。
+
 ```
-cd D:\workspace\broken_arrow_ai
+cd broken_arrow_ai_public
 python -m unittest discover -s tests -p "test_wp_*.py" -v
 python -m ba_wp.audit --tables out/all --replays data/replays --exports out/all out/elo1900 out -o out/wp/audit
 python -m ba_wp.train --config configs/wp/main.json
 ```
 
-依赖：Python ≥ 3.10、numpy、pandas。本次所有运行都在用户机器上的 Linux 沙盒里完成（读写同一个文件夹），**没有在 Windows 自带的 Python 上运行**。
+依赖：Python ≥ 3.10、numpy、pandas，使用 `python -m pip install -r requirements.txt` 安装。上述实验环境是历史记录。无需真实数据时，先运行 `python -m ba_wp.synth`，再运行 `python -m ba_wp.train --config configs/wp/synthetic.json`。
 
 ## 7. 未完成 / 阻塞
 
